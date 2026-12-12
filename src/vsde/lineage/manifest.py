@@ -95,7 +95,16 @@ def code_version(repo_dir: Path | None = None) -> dict[str, Any]:
             check=True,
         ).stdout.strip()
         dirty = subprocess.run(
-            ["git", "status", "--porcelain", "--untracked-files=no"],  # noqa: S607
+            # Experiment outputs are versioned too; writing them must not mark the code dirty.
+            [  # noqa: S607
+                "git",
+                "status",
+                "--porcelain",
+                "--untracked-files=no",
+                "--",
+                ".",
+                ":(exclude)experiments/results",
+            ],
             cwd=cwd,
             capture_output=True,
             text=True,
