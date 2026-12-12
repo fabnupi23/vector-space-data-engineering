@@ -69,6 +69,13 @@ def src(d: Path) -> str:
             state = "on AC power"
         else:
             state = "**ON BATTERY (timings not comparable)**"
+    load = exp.get("system_load")
+    if load:
+        mem = min(x["available_memory_gb"] for x in (load["at_start"], load["at_finish"]))
+        tops = [p for x in (load["at_start"], load["at_finish"]) for p in x["top_other_processes"]]
+        busiest = max(tops, key=lambda p: p["cpu_percent"], default=None)
+        other = f"{busiest['name']} {busiest['cpu_percent']:.0f}% CPU" if busiest else "none"
+        state += f"; min. available RAM {mem:.1f} GB; busiest other process: {other}"
     return f"*Source: `{d.relative_to(ROOT).as_posix()}` ({state})*"
 
 

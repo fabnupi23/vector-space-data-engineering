@@ -165,3 +165,13 @@ def test_power_state_is_recorded_or_none() -> None:
 
     state = power_state()
     assert state is None or set(state) == {"on_ac_power", "battery_percent"}
+
+
+def test_system_load_reports_memory_and_other_processes() -> None:
+    from vsde.experiments.common import system_load
+
+    load = system_load(sample_s=0.1)
+    assert load["available_memory_gb"] > 0
+    assert 0 <= load["cpu_percent_total"] <= 100
+    assert len(load["top_other_processes"]) <= 3
+    assert all(p["cpu_percent"] > 0 for p in load["top_other_processes"])

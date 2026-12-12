@@ -54,6 +54,36 @@ def power_state() -> dict[str, Any] | None:
     return {"on_ac_power": battery.power_plugged, "battery_percent": battery.percent}
 
 
+def system_load(sample_s: float = 1.0) -> dict[str, Any]:
+    """Machine-wide load from *other* processes. Timings are only comparable on a quiet
+    machine; recording this makes interference (another heavy application, memory
+    pressure) visible in the result instead of silently inflating it."""
+    me = os.getpid()
+    # PID 0 is the idle pseudo-process on Windows (and the scheduler on Unix): not load.
+    procs = [p for p in psutil.process_iter(["pid", "name"]) if p.info["pid"] not in (0, me)]
+    for proc in procs:
+        try:
+            proc.cpu_percent(None)
+        except psutil.Error:
+            continue
+    total = psutil.cpu_percent(interval=sample_s)
+    busiest: list[tuple[float, str]] = []
+    for proc in procs:
+        try:
+            busiest.append((proc.cpu_percent(None), proc.info["name"] or "?"))
+        except psutil.Error:
+            continue
+    busiest.sort(reverse=True)
+    vm = psutil.virtual_memory()
+    return {
+        "cpu_percent_total": total,
+        "available_memory_gb": round(vm.available / 1024**3, 2),
+        "top_other_processes": [
+            {"name": name, "cpu_percent": round(cpu, 1)} for cpu, name in busiest[:3] if cpu > 0
+        ],
+    }
+
+
 @dataclass(slots=True)
 class ExperimentRun:
     eid: str
@@ -63,6 +93,7 @@ class ExperimentRun:
     started: datetime = field(default_factory=lambda: datetime.now(UTC))
     metrics: dict[str, Any] = field(default_factory=dict)
     power_at_start: dict[str, Any] | None = field(default_factory=power_state)
+    load_at_start: dict[str, Any] = field(default_factory=system_load)
     _handler: logging.Handler | None = None
 
     @property
@@ -112,6 +143,7 @@ class ExperimentRun:
                 "environment": environment(),
                 "hardware": hardware(),
                 "power": {"at_start": self.power_at_start, "at_finish": power_state()},
+                "system_load": {"at_start": self.load_at_start, "at_finish": system_load()},
                 "code": code_version(),
             },
         )
