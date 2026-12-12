@@ -21,7 +21,7 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -82,6 +82,10 @@ class _Ctx:
     run_dir: Path
     lineage: bool
     config: PipelineConfig
+    # Output refs by artifact name, with the frame they were computed from. A stage that
+    # consumes the same frame object reuses the ref instead of fingerprinting it again
+    # (E6 showed that re-fingerprinting inputs roughly doubled the lineage cost).
+    _written: dict[str, tuple[pl.DataFrame, ArtifactRef]] = field(default_factory=dict)
 
     def write(self, frame: pl.DataFrame, rel: str, name: str) -> ArtifactRef:
         path = self.run_dir / rel
@@ -89,7 +93,7 @@ class _Ctx:
         write_parquet(frame, path, self.config.parquet)
         if not self.lineage:
             return ArtifactRef(name=name, path=rel, rows=frame.height)
-        return ArtifactRef(
+        ref = ArtifactRef(
             name=name,
             path=rel,
             sha256=sha256_file(path),
@@ -97,10 +101,15 @@ class _Ctx:
             rows=frame.height,
             bytes=path.stat().st_size,
         )
+        self._written[name] = (frame, ref)
+        return ref
 
     def ref(self, frame: pl.DataFrame, name: str, rel: str) -> ArtifactRef:
         if not self.lineage:
             return ArtifactRef(name=name, path=rel, rows=frame.height)
+        known = self._written.get(name)
+        if known is not None and known[0] is frame:
+            return known[1]
         return ArtifactRef(
             name=name, path=rel, fingerprint=frame_fingerprint(frame), rows=frame.height
         )

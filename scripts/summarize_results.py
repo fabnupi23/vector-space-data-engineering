@@ -278,6 +278,21 @@ def e8() -> str:
     )
 
 
+def fill_markers(path: Path, blocks: dict[str, str]) -> None:
+    """Replace ``<!-- RESULT:EID:START -->...<!-- RESULT:EID:END -->`` with the block body
+    (heading line dropped: the paper supplies its own captions)."""
+    text = path.read_text(encoding="utf-8")
+    for eid, block in blocks.items():
+        start, end = f"<!-- RESULT:{eid}:START -->", f"<!-- RESULT:{eid}:END -->"
+        if start not in text:
+            continue
+        body = block.split("\n", 1)[1].strip() if block.startswith("###") else block
+        pre, rest = text.split(start, 1)
+        _, post = rest.split(end, 1)
+        text = f"{pre}{start}\n{body}\n{end}{post}"
+    path.write_text(text, encoding="utf-8")
+
+
 SECTIONS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E5": e5, "E6": e6, "E7": e7, "E8": e8}
 
 
@@ -301,6 +316,9 @@ def main() -> None:
                 shutil.copy2(csv, tables / f"{eid}_{csv.name}")
             for png in (d / "figures").glob("*.png"):
                 shutil.copy2(png, figures / png.name)
+    paper_dir = ROOT / "scientific_publication" / "06_scientific_paper"
+    for paper in sorted(paper_dir.glob("scientific_paper_*.md")):
+        fill_markers(paper, blocks)
     body = "\n\n".join(blocks.values())
     readme = args.readme.read_text(encoding="utf-8")
     if START in readme and END in readme:

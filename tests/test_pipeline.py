@@ -246,3 +246,38 @@ def test_writer_is_byte_stable_for_differently_chunked_frames(tmp_path: Path) ->
         write_parquet(frame, path, ParquetConfig())
         shas.append(sha256_file(path))
     assert shas[0] == shas[1]
+
+
+def test_stage_inputs_reuse_output_fingerprints(
+    pipeline_config: PipelineConfig,
+    synthetic_archive: Path,
+    base_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Each frame is fingerprinted once: 7 written artifacts + 1 in-memory input."""
+    import vsde.pipeline.run as run_mod
+
+    calls: list[int] = []
+    real = run_mod.frame_fingerprint
+
+    def counting(frame: pl.DataFrame) -> str:
+        calls.append(frame.height)
+        return real(frame)
+
+    monkeypatch.setattr(run_mod, "frame_fingerprint", counting)
+    summary = run_pipeline(
+        pipeline_config,
+        archive=synthetic_archive,
+        runs_dir=tmp_path,
+        source=None,
+        base_dir=base_dir,
+    )
+    assert len(calls) == 8
+    manifest = RunManifest.read(summary.run_dir)
+    outputs = {r.name: r for s in manifest.stages for r in s.outputs}
+    for stage in manifest.stages:
+        for ref in stage.inputs:
+            if ref.name in outputs:
+                assert ref.fingerprint == outputs[ref.name].fingerprint
+                assert ref.sha256 == outputs[ref.name].sha256
