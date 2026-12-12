@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/.venv/
+/build/
+/dist/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+
+# Secrets / local config
+.env
+*.env
+!.env.example
+
+# Data: raw sources are NEVER committed (licence / size). Download with `vsde download`.
+/data/
+# Pipeline runs and experiment scratch space (regenerable)
+/runs/
+/experiments/work/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

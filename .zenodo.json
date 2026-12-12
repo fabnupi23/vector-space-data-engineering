@@ -1,0 +1,46 @@
+{
+  "upload_type": "software",
+  "title": "vector-space-data-engineering: a reproducible, lineage-tracked data engineering pipeline for NASA C-MAPSS",
+  "creators": [
+    {
+      "name": "Núñez Pinzón, Fabián",
+      "affiliation": "VECTOR SPACE AI LAB (independent)"
+    }
+  ],
+  "description": "Reproducible data engineering pipeline for aerospace-related simulated time series (NASA C-MAPSS turbofan degradation data): official-source download with SHA-256 verification, row-level data contracts with quarantine, run manifests recording byte hashes and logical fingerprints of every artifact, train-fitted feature engineering, and experiments on fault detection, processing engines, storage formats, reproducibility and lineage overhead. The C-MAPSS data is NOT included; it is downloaded from NASA by the software.",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "data engineering",
+    "data quality",
+    "data contracts",
+    "data lineage",
+    "provenance",
+    "reproducibility",
+    "time series",
+    "C-MAPSS",
+    "prognostics",
+    "Polars",
+    "DuckDB",
+    "Parquet"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/fabnupi23/vector-space-data-engineering",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.1109/PHM.2008.4711414",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data",
+      "relation": "references",
+      "resource_type": "dataset"
+    }
+  ],
+  "language": "eng",
+  "notes": "Independent project; not affiliated with or endorsed by NASA."
+}

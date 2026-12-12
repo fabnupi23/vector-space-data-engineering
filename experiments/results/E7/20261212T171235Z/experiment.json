@@ -1,0 +1,49 @@
+{
+  "code": {
+    "git_commit": null,
+    "git_dirty": null,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E7",
+  "config": {
+    "chunk_rows": [
+      50000,
+      250000,
+      1000000,
+      5000000
+    ],
+    "description": "Peak memory of the chunked HDF5->Parquet converter versus chunk size, on a SYNTHETIC N-CMAPSS-shaped file.",
+    "id": "E7",
+    "repeats": 3,
+    "rows": 5000000,
+    "seed": 0
+  },
+  "duration_s": 189.4,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-12T17:15:45.159226+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E7",
+  "note": null,
+  "started_at": "2026-12-12T17:12:35.753418+00:00",
+  "status": "completed",
+  "title": "Out-of-core HDF5 conversion on a synthetic file"
+}

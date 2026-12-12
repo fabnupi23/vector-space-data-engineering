@@ -1,0 +1,6 @@
+id: E7
+description: Peak memory of the chunked HDF5->Parquet converter versus chunk size, on a SYNTHETIC N-CMAPSS-shaped file.
+rows: 5000000
+chunk_rows: [50000, 250000, 1000000, 5000000]
+repeats: 3
+seed: 0

@@ -1,0 +1,12 @@
+.venv
+.git
+data
+runs
+experiments/work
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.hypothesis
+.coverage
+scientific_publication

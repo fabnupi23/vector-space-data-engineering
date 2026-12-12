@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "vector-space-data-engineering: a reproducible, lineage-tracked data engineering pipeline for NASA C-MAPSS"
+abstract: >-
+  Reproducible data engineering pipeline for aerospace-related simulated time series
+  (NASA C-MAPSS): row-level data contracts with quarantine, run manifests with byte
+  hashes and logical fingerprints, train-fitted feature engineering, and an experimental
+  evaluation of fault detection, processing engines, storage formats, reproducibility
+  and lineage overhead.
+type: software
+authors:
+  # Name confirmed by the owner on 2026-12-12. Add ORCID once it exists.
+  - given-names: "Fabián"
+    family-names: "Núñez Pinzón"
+    affiliation: "VECTOR SPACE AI LAB (independent)"
+repository-code: "https://github.com/fabnupi23/vector-space-data-engineering"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-12"
+keywords:
+  - data engineering
+  - data quality
+  - data lineage
+  - reproducibility
+  - time series
+  - C-MAPSS
+  - prognostics
+references:
+  - type: data
+    title: "CMAPSS Jet Engine Simulated Data"
+    authors:
+      - name: "NASA Prognostics Center of Excellence"
+    url: "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data"
+  - type: conference-paper
+    title: "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation"
+    authors:
+      - family-names: Saxena
+        given-names: Abhinav
+      - family-names: Goebel
+        given-names: Kai
+      - family-names: Simon
+        given-names: Don
+      - family-names: Eklund
+        given-names: Neil
+    year: 2008
+    doi: "10.1109/PHM.2008.4711414"

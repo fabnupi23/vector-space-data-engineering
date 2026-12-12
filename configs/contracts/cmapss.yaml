@@ -1,0 +1,39 @@
+# Data contract for the bronze C-MAPSS table. Rules are evaluated in source order within
+# each (subset, split, unit) trajectory. "error" rows are quarantined; "warn" rows are
+# reported but kept. Rationale for every threshold: docs/data_contract.md.
+name: cmapss-bronze
+version: 1
+group_by: [subset, split, unit]
+order_by: [subset, split, source_line]
+check_documented_unit_counts: true
+check_rul_coverage: true
+rules:
+  - id: not_null
+    kind: not_null
+    columns: ["@measurements"]
+    severity: error
+    description: "operational settings and sensors must be present and not NaN"
+  - id: unique_key
+    kind: unique
+    columns: [subset, split, unit, cycle]
+    severity: error
+    description: "(subset, split, unit, cycle) identifies one snapshot; later repeats are flagged"
+  - id: cycle_sequence
+    kind: sequence
+    column: cycle
+    start: 1
+    severity: error
+    description: "cycles of a trajectory are 1, 2, 3, ... in file order (no gaps, no reordering)"
+  - id: value_range
+    kind: range
+    columns: ["@measurements"]
+    severity: error
+    description: "values inside per-subset bounds profiled on the training split (cmapss_bounds.yaml)"
+  - id: flatline
+    kind: flatline
+    # s6 and s17 are coarsely quantised (natural runs up to 276 and 12 cycles) and excluded.
+    # Longest natural run of identical values in the remaining sensors on the real data: 6.
+    columns: [s2, s3, s4, s7, s8, s9, s11, s12, s13, s14, s15, s20, s21]
+    min_run: 8
+    severity: warn
+    description: "8+ identical consecutive values of a continuous sensor suggest a stuck sensor"

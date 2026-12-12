@@ -1,0 +1,42 @@
+{
+  "code": {
+    "git_commit": null,
+    "git_dirty": null,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E6",
+  "config": {
+    "description": "Full pipeline wall time and memory with lineage tracking on vs off.",
+    "id": "E6",
+    "repeats": 7,
+    "warmup": 1
+  },
+  "duration_s": 138.9,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-12T17:19:29.548615+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E6",
+  "note": null,
+  "started_at": "2026-12-12T17:17:10.630543+00:00",
+  "status": "completed",
+  "title": "Overhead of lineage tracking"
+}

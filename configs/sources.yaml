@@ -1,0 +1,37 @@
+# Pinned data sources. Raw files are downloaded to data/raw/<name>/ and are NEVER committed.
+# Every download is verified against size_bytes and sha256 before it is used.
+
+cmapss:
+  title: "CMAPSS Jet Engine Simulated Data"
+  publisher: "NASA Prognostics Center of Excellence (PCoE), NASA Ames Research Center"
+  landing_page: "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data"
+  url: "https://data.nasa.gov/docs/legacy/CMAPSSData.zip"
+  filename: "CMAPSSData.zip"
+  size_bytes: 12425978
+  sha256: "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f"
+  license: "Not specified by the publisher (data.nasa.gov: 'License not specified'; access level: public)"
+  redistribute: false
+  nature: "Simulated (C-MAPSS model) run-to-failure trajectories. Not operational telemetry."
+  citation: >-
+    A. Saxena, K. Goebel, D. Simon, and N. Eklund, "Damage Propagation Modeling for Aircraft
+    Engine Run-to-Failure Simulation," Proc. 1st Int. Conf. on Prognostics and Health
+    Management (PHM08), Denver, CO, Oct. 2008.
+  verified_on: "2026-12-11"
+
+ncmapss:
+  title: "Turbofan Engine Degradation Simulation-2 (N-CMAPSS)"
+  publisher: "NASA Prognostics Center of Excellence (PCoE), with ETH Zurich and PARC"
+  landing_page: "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
+  url: "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip"
+  filename: "N-CMAPSS.zip"
+  size_bytes: null
+  sha256: null
+  license: "CC0 1.0 (data set licence stated in the data descriptor, Arias Chao et al. 2021); re-check at download time"
+  redistribute: false
+  nature: "Simulated (C-MAPSS model) run-to-failure trajectories driven by real flight conditions."
+  citation: >-
+    M. Arias Chao, C. Kulkarni, K. Goebel, and O. Fink, "Aircraft Engine Run-to-Failure
+    Dataset under Real Flight Conditions for Prognostics and Diagnostics," Data, vol. 6,
+    no. 1, p. 5, 2021, doi:10.3390/data6010005.
+  verified_on: "2026-12-11"
+  status: "UNAVAILABLE - official download returned HTTP 403 on 2026-12-11"

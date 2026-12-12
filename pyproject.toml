@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vector-space-data-engineering"
+version = "0.1.0"
+description = "A reproducible, lineage-tracked data engineering pipeline for aerospace-related time-series datasets (NASA C-MAPSS)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "VECTOR SPACE AI LAB" }]
+keywords = ["data engineering", "data quality", "data lineage", "reproducibility", "time series", "C-MAPSS", "aerospace"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "polars>=2.2,<3",
+    "duckdb>=2.0,<3",
+    "pyarrow>=26",
+    "pandas>=3.1,<4",
+    "numpy>=2.5",
+    "h5py>=3.16",
+    "pydantic>=2.14,<3",
+    "pydantic-settings>=2.16,<3",
+    "pyyaml>=6.0.4",
+    "typer>=0.29",
+    "psutil>=7.2",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.168", "uvicorn>=0.56"]
+dashboard = ["streamlit>=1.68", "httpx>=0.29"]
+postgres = ["psycopg[binary]>=3.3.10"]
+figures = ["matplotlib>=3.11"]
+dev = [
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "hypothesis>=6.173",
+    "ruff==0.17.7",
+    "mypy>=2.4",
+    "pandas-stubs>=3.1",
+    "types-PyYAML",
+    "types-psutil",
+    "pip-audit>=2.10",
+    "httpx>=0.29",
+]
+
+[project.scripts]
+vsde = "vsde.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vsde = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "RUF", "PTH", "C4"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "N802"]
+# Subprocesses run sys.executable with fixed module/script arguments (benchmark isolation).
+"src/vsde/bench/harness.py" = ["S603"]
+"src/vsde/experiments/suite.py" = ["S603"]
+# gold_sql validates identifiers and quotes literals before interpolating (see docstring).
+"src/vsde/bench/engines.py" = ["S608"]
+# Report scripts emit Markdown table rows and usage lines that must stay on one line.
+"scripts/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["vsde"]
+
+[[tool.mypy.overrides]]
+module = ["h5py", "h5py.*", "duckdb", "streamlit", "streamlit.*", "matplotlib", "matplotlib.*", "pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "real_data: requires the real C-MAPSS archive in data/raw (skipped when absent)",
+    "postgres: requires VSDE_POSTGRES_DSN",
+]
+
+[tool.coverage.run]
+source = ["src/vsde"]
+branch = true
+omit = ["src/vsde/dashboard/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

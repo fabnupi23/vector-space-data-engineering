@@ -1,0 +1,61 @@
+{
+  "code": {
+    "git_commit": null,
+    "git_dirty": null,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E2",
+  "config": {
+    "description": "Inject each fault type at each rate with each seed into the real bronze table; score detectors.",
+    "faults": [
+      "null_value",
+      "duplicate_row",
+      "cycle_swap",
+      "out_of_range",
+      "unit_change",
+      "stuck_sensor",
+      "offset_drift"
+    ],
+    "id": "E2",
+    "rates": [
+      0.001,
+      0.01,
+      0.05
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "duration_s": 69.9,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-12T16:49:44.709733+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E2",
+  "note": null,
+  "started_at": "2026-12-12T16:48:34.801247+00:00",
+  "status": "completed",
+  "title": "Fault-injection detection"
+}

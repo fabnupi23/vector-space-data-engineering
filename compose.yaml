@@ -1,0 +1,32 @@
+# Local stack: a one-shot job that runs the pipeline, the read-only API and the dashboard.
+# By default the job runs the SYNTHETIC demo (no download needed). To process the real
+# archive instead:  docker compose run --rm -v ./data/raw:/app/data/raw:ro pipeline vsde run
+services:
+  pipeline:
+    build: .
+    command: ["sh", "-c", "vsde ${VSDE_JOB:-demo}"]
+    volumes:
+      - runs:/app/runs
+      - data:/app/data
+    restart: "no"
+  api:
+    build: .
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+    volumes:
+      - runs:/app/runs:ro
+      - ./experiments/results:/app/experiments/results:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+  dashboard:
+    build: .
+    depends_on: [api]
+    environment:
+      VSDE_API_URL: http://api:8000
+    command: ["streamlit", "run", "dashboard_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    ports:
+      - "127.0.0.1:8501:8501"
+volumes:
+  runs:
+  data:

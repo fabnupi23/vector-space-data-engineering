@@ -1,0 +1,12 @@
+{
+  "artifacts": 7,
+  "artifacts_identical_bytes": 6,
+  "artifacts_identical_content": 7,
+  "platform": "win32",
+  "repetitions": 3,
+  "runs": [
+    "20261212T171127Z-6257f5a3",
+    "20261212T171131Z-6257f5a3",
+    "20261212T171135Z-6257f5a3"
+  ]
+}

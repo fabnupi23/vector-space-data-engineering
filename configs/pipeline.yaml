@@ -1,0 +1,20 @@
+# Reference pipeline configuration. Its canonical-JSON SHA-256 is recorded in every manifest.
+name: cmapss-reference
+source: cmapss
+subsets: [FD001, FD002, FD003, FD004]
+contract: configs/contracts/cmapss.yaml
+bounds: configs/contracts/cmapss_bounds.yaml
+conditions:
+  # Decimal places for rounding (op1, op2, op3) into discrete operating conditions.
+  # Yields 1 condition in FD001/FD003 and 6 in FD002/FD004 on the real data (experiment E1).
+  op1: 0
+  op2: 2
+  op3: 0
+features:
+  window: 30          # trailing rolling window, cycles
+  rul_cap: 125        # piecewise-linear RUL cap (literature convention, configurable)
+  cv_threshold: 1.0e-4  # min coefficient of variation in every (subset, condition) cell
+parquet:
+  compression: zstd
+  compression_level: 3
+  row_group_size: 65536

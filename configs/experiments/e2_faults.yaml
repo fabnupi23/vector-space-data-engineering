@@ -1,0 +1,5 @@
+id: E2
+description: Inject each fault type at each rate with each seed into the real bronze table; score detectors.
+faults: [null_value, duplicate_row, cycle_swap, out_of_range, unit_change, stuck_sensor, offset_drift]
+rates: [0.001, 0.01, 0.05]
+seeds: [0, 1, 2, 3, 4]

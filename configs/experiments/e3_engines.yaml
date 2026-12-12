@@ -1,0 +1,9 @@
+id: E3
+description: Gold transformation in pandas, Polars and DuckDB on scaled copies of the real silver table.
+engines: [pandas, polars, duckdb]
+scale_factors: [1, 2, 4, 8, 16]
+repeats: 5
+warmup: 1
+window: 30
+rul_cap: 125
+seed: 0

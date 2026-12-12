@@ -1,0 +1,30 @@
+{
+  "bronze": {
+    "fingerprint": "57422d0140fa3d6ffddbcfad3124fa314433de4c6234738b38a1fd4f961cea2a",
+    "sha256": "698c5e882179d734496a28ae945c69391352d089ecc1b272a69478261500506e"
+  },
+  "conditions": {
+    "fingerprint": "5844cf19e1b052174755c7a57a24c2294069785bcff25946cb8078992b670127",
+    "sha256": "1829ab83aeb1a9a4def981c42f9258e0edfe83d5393ac720440835ab8d9fc804"
+  },
+  "gold": {
+    "fingerprint": "6a33892a01748d2dedb5a9f5a56e4b4332a1cbb9aa10871e1ba457a716b63130",
+    "sha256": "21470c19dce972d618828ca2633d041588050e9c155d88b763a056eaa9f58505"
+  },
+  "normalization": {
+    "fingerprint": "faabc7aa3da5e3465bb2a1a7c71af4922e73c4810172f1c3925a0836f71bd1eb",
+    "sha256": "f83fbb141faf2e223e834d2adeb0bec36bdd57c40db2a5d91f06e3ae4813dcfc"
+  },
+  "quarantine": {
+    "fingerprint": "1a178600ac2e00053f330b8207e08d049dc6305e4225999f6de5d505b658b54e",
+    "sha256": "f87a5e7d103bee36c0f864ea26a75ebda141e1931f0b762127cc88d6d1738ed5"
+  },
+  "rul": {
+    "fingerprint": "3b1e5cf91dbc5088de30f17acccf2979f43e0c04fb091202975d62e86df0bff5",
+    "sha256": "44e7d8afae748263f377b7880b4cc9fc42b33158b429ee3c838cf639a9bf0f38"
+  },
+  "silver": {
+    "fingerprint": "59b815f4e7af9861f02de31cc058f9a80763b1b3cec34323ef916710018e1c68",
+    "sha256": "5d84cc1c56a045830034db8b112bc3f39e0a23219921b45db5abaf6dd1c1070d"
+  }
+}

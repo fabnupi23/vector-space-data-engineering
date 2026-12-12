@@ -1,0 +1,4 @@
+id: E6
+description: Full pipeline wall time and memory with lineage tracking on vs off.
+repeats: 7
+warmup: 1

@@ -1,0 +1,8 @@
+id: E4
+description: Size, write time and query time of the silver table per storage format.
+formats: [csv, parquet_snappy, parquet_zstd, duckdb, postgres]
+scale_factors: [1, 4, 16]
+queries: [q1_aggregate, q2_unit_lookup, q3_filter_single_column]
+repeats: 5
+warmup: 1
+seed: 0
