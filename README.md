@@ -50,7 +50,21 @@ Key design decisions:
 
 ## Results
 
-All numbers below come from executed runs stored under [experiments/results/](experiments/results/) (each with `experiment.json` recording config, environment, git commit and timings). Hardware: Intel64 Family 6 Model 183, 16 physical / 24 logical cores, 15.7 GB RAM, Windows 11, Python 3.12. Full analysis: [scientific_publication/05_experimental_results](scientific_publication/05_experimental_results/).
+**Key findings**
+
+- **Archive (E1).** The official archive is clean at row level: 0 parse issues, nulls, duplicate keys or quarantined rows. Its readme swaps the FD004 unit counts.
+- **Fault detection (E2).** The contract detects 6 of 7 injected fault types, against 2 for typical ad-hoc cleaning. Order-aware rules catch swapped cycles and frozen sensors, which are invisible row by row. The subtle drift fault, used as a control, stays undetected as designed.
+- **Engines (E3).** At 4.2 M rows, Polars runs the same verified transformation in 1.28 s, DuckDB in 5.85 s and pandas in 13.18 s. DuckDB uses the least memory (3.6 GB against 5.4 GB for Polars).
+- **Storage (E4).** Parquet zstd is the smallest format (2.95x smaller than CSV) and is among the fastest to write and query. Loading PostgreSQL takes 41x longer.
+- **Reproducibility (E5).** All 7 artifacts are byte-identical and logically identical across runs. This holds only after pinning the Parquet row-group layout; before that, the values matched but the bytes did not.
+- **Lineage (E6).** Lineage capture costs 0.78 s (40%) on a 1.94 s pipeline.
+- **Out-of-core (E7).** Chunked HDF5 conversion bounds memory by chunk size, from 131 MB to 3.6 GB. It was tested on a synthetic file; E8 on real N-CMAPSS is **NOT YET EXECUTED**.
+
+**Where the numbers come from.** Every number below comes from an executed run stored under [experiments/results/](experiments/results/). Each run has an `experiment.json` that records the configuration, environment, git commit, power state and machine load. All reported runs use commit `8e0daa9` with a clean tree, and the timing experiments ran on AC power. Runs that were discarded, and why, are listed in [experiments/results/README.md](experiments/results/README.md).
+
+**Hardware.** Intel Core i7-13700HX (8 performance + 8 efficiency cores, 24 threads), 15.7 GB RAM, Windows 11, Python 3.12. Absolute times are specific to this machine.
+
+**More detail.** Full analysis: [scientific_publication/05_experimental_results](scientific_publication/05_experimental_results/). Paper: [EN](scientific_publication/06_scientific_paper/scientific_paper_en.md) · [ES](scientific_publication/06_scientific_paper/scientific_paper_es.md) · [PDF](scientific_publication/07_publication_formats/paper.pdf).
 
 <!-- RESULTS:START -->
 ### E1 - archive audit
@@ -67,7 +81,7 @@ All numbers below come from executed runs stored under [experiments/results/](ex
 | unit counts differing from the readme | FD004 train: documented 248, observed 249; FD004 test: documented 249, observed 248 |
 | informative sensors kept in gold | s2, s3, s4, s7, s9, s11, s12, s14, s15, s17, s20, s21 |
 
-*Source: `experiments/results/E1/20261212T164823Z`*
+*Source: `experiments/results/E1/20261212T234109Z` (on AC power; min. available RAM 5.0 GB; busiest other process: claude.exe at 60% of one core)*
 
 ### E2 - fault detection (pooled recall / precision)
 
@@ -83,41 +97,43 @@ Rates [0.001, 0.01, 0.05], seeds [0, 1, 2, 3, 4]. `contract_quarantine` = error 
 | stuck_sensor | 0.0000 / n/a | 0.0000 / n/a | 1.0000 / 0.8993 |
 | unit_change | 0.0000 / n/a | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
 
-*Source: `experiments/results/E2/20261212T164834Z`*
+*Source: `experiments/results/E2/20261212T234130Z` (on AC power; min. available RAM 4.8 GB; busiest other process: System at 22% of one core)*
 
 ### E3 - processing engines (median wall time / median peak RSS increment)
 
 | scale | duckdb | pandas | polars |
 |---|---|---|---|
-| x1 | 0.580 s / 485 MB | 0.902 s / 342 MB | 0.106 s / 454 MB |
-| x2 | 1.021 s / 752 MB | 1.855 s / 785 MB | 0.172 s / 880 MB |
-| x4 | 1.549 s / 1191 MB | 3.726 s / 1502 MB | 0.323 s / 1590 MB |
-| x8 | 3.212 s / 1963 MB | 7.691 s / 2697 MB | 0.677 s / 2796 MB |
-| x16 | 6.158 s / 3527 MB | 15.441 s / 4783 MB | 1.609 s / 5191 MB |
+| x1 | 0.565 s / 481 MB | 0.769 s / 340 MB | 0.090 s / 476 MB |
+| x2 | 0.984 s / 741 MB | 1.565 s / 783 MB | 0.173 s / 907 MB |
+| x4 | 1.518 s / 1205 MB | 3.120 s / 1482 MB | 0.314 s / 1612 MB |
+| x8 | 3.063 s / 1982 MB | 6.549 s / 2892 MB | 0.618 s / 2803 MB |
+| x16 | 5.855 s / 3576 MB | 13.179 s / 4825 MB | 1.280 s / 5432 MB |
 
-*Source: `experiments/results/E3/20261212T165654Z`*
+*Source: `experiments/results/E3/20261213T020227Z` (on AC power; min. available RAM 6.0 GB; busiest other process: mscorsvw.exe at 94% of one core)*
 
 ### E4 - storage formats (medians; size in MiB, times in s)
 
-| scale | format | size MiB | write s | q1_aggregate s | q2_unit_lookup s | q3_filter_single_column s |
+| scale | format | size MiB | write s | Q1 s | Q2 s | Q3 s |
 |---|---|---|---|---|---|---|
-| x1 | csv | 51.1 | 0.094 | 0.2006 | 0.1965 | 0.1958 |
-| x1 | duckdb | 16.5 | 0.652 | 0.0463 | 0.0405 | 0.0407 |
-| x1 | parquet_snappy | 18.0 | 0.078 | 0.0495 | 0.0416 | 0.0427 |
-| x1 | parquet_zstd | 10.1 | 0.055 | 0.0509 | 0.0436 | 0.0414 |
-| x1 | postgres | 69.3 | 2.185 | 0.1938 | 0.1823 | 0.1762 |
-| x4 | csv | 393.0 | 0.287 | 0.2917 | 0.2870 | 0.2923 |
-| x4 | duckdb | 221.8 | 0.950 | 0.0542 | 0.0403 | 0.0430 |
-| x4 | parquet_snappy | 152.8 | 0.170 | 0.0542 | 0.0418 | 0.0427 |
-| x4 | parquet_zstd | 127.4 | 0.182 | 0.0565 | 0.0425 | 0.0444 |
-| x4 | postgres | 276.8 | 8.693 | 0.2930 | 0.2356 | 0.2372 |
-| x16 | csv | 1761.8 | 1.594 | 0.7051 | 0.6852 | 0.7083 |
-| x16 | duckdb | 1090.5 | 2.623 | 0.0960 | 0.0412 | 0.0574 |
-| x16 | parquet_snappy | 691.9 | 0.770 | 0.0904 | 0.0450 | 0.0541 |
-| x16 | parquet_zstd | 596.3 | 0.817 | 0.0904 | 0.0451 | 0.0592 |
-| x16 | postgres | 1105.3 | 35.184 | 0.7094 | 0.4764 | 0.4962 |
+| x1 | csv | 51.1 | 0.087 | 0.1829 | 0.1789 | 0.1756 |
+| x1 | duckdb | 16.5 | 0.490 | 0.0390 | 0.0347 | 0.0347 |
+| x1 | parquet_snappy | 18.0 | 0.051 | 0.0416 | 0.0366 | 0.0360 |
+| x1 | parquet_zstd | 10.1 | 0.055 | 0.0432 | 0.0367 | 0.0367 |
+| x1 | postgres | 69.3 | 1.572 | 0.1564 | 0.1451 | 0.1455 |
+| x4 | csv | 393.0 | 0.255 | 0.2681 | 0.2588 | 0.2532 |
+| x4 | duckdb | 221.8 | 0.857 | 0.0474 | 0.0347 | 0.0380 |
+| x4 | parquet_snappy | 152.8 | 0.163 | 0.0496 | 0.0367 | 0.0383 |
+| x4 | parquet_zstd | 127.4 | 0.171 | 0.0511 | 0.0374 | 0.0399 |
+| x4 | postgres | 276.8 | 7.075 | 0.2475 | 0.2136 | 0.2308 |
+| x16 | csv | 1761.8 | 1.387 | 0.7488 | 0.7480 | 0.6645 |
+| x16 | duckdb | 1090.5 | 2.478 | 0.0862 | 0.0360 | 0.0504 |
+| x16 | parquet_snappy | 691.9 | 0.757 | 0.0836 | 0.0386 | 0.0485 |
+| x16 | parquet_zstd | 596.3 | 0.741 | 0.0861 | 0.0385 | 0.0515 |
+| x16 | postgres | 1105.3 | 30.480 | 0.6284 | 0.4056 | 0.4321 |
 
-*Source: `experiments/results/E4/20261212T170314Z`*
+Q1 = `q1_aggregate`; Q2 = `q2_unit_lookup`; Q3 = `q3_filter_single_column`.
+
+*Source: `experiments/results/E4/20261213T014952Z` (on AC power; min. available RAM 6.2 GB; busiest other process: mscorsvw.exe at 92% of one core)*
 
 ### E5 - reproducibility (3 independent runs, platform `win32`)
 
@@ -133,35 +149,35 @@ Rates [0.001, 0.01, 0.05], seeds [0, 1, 2, 3, 4]. `contract_quarantine` = error 
 | gold | 265,256 | yes | yes |
 | normalization | 14 | yes | yes |
 
-*Source: `experiments/results/E5/20261212T171636Z`*
+*Source: `experiments/results/E5/20261213T001139Z` (on battery; this experiment does not measure time; min. available RAM 6.4 GB; busiest other process: svchost.exe at 36% of one core)*
 
 ### E6 - lineage overhead (full pipeline on the real archive)
 
 | lineage | median s | IQR s | n |
 |---|---|---|---|
-| false | 5.489 | 0.057 | 7 |
-| true | 8.587 | 0.026 | 7 |
+| false | 1.935 | 0.017 | 7 |
+| true | 2.715 | 0.035 | 7 |
 
-Overhead: 3.098 s (56.4 %) of the median full-pipeline time.
+Overhead: 0.780 s (40.3 %) of the median full-pipeline time.
 
-*Source: `experiments/results/E6/20261212T171710Z`*
+*Source: `experiments/results/E6/20261213T015656Z` (on AC power; min. available RAM 6.3 GB; busiest other process: mscorsvw.exe at 99% of one core)*
 
 ### E7 - out-of-core HDF5 to Parquet (5,000,000 rows, 1810 MiB input; SYNTHETIC random numbers in the N-CMAPSS layout - not engine data)
 
 | chunk_rows | median wall s | median peak RSS increment MB |
 |---|---|---|
-| 50,000 | 22.36 | 130 |
-| 250,000 | 17.97 | 352 |
-| 1,000,000 | 9.29 | 1148 |
-| 5,000,000 | 9.58 | 3646 |
+| 50,000 | 19.26 | 131 |
+| 250,000 | 16.07 | 353 |
+| 1,000,000 | 8.36 | 1151 |
+| 5,000,000 | 8.52 | 3646 |
 
-*Source: `experiments/results/E7/20261212T171235Z`*
+*Source: `experiments/results/E7/20261213T015748Z` (on AC power; min. available RAM 6.3 GB; busiest other process: mscorsvw.exe at 92% of one core)*
 
 ### E8 - N-CMAPSS ingestion
 
 **NOT YET EXECUTED** - UNAVAILABLE - official download returned HTTP 403 on 2026-12-11
 
-*Source: `experiments/results/E8/20261212T171549Z`*
+*Source: `experiments/results/E8/20261213T001956Z` (on battery; this experiment does not measure time; min. available RAM 6.5 GB; busiest other process: chrome.exe at 22% of one core)*
 <!-- RESULTS:END -->
 
 ## Quick start

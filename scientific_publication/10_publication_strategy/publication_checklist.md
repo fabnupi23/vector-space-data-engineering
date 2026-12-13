@@ -11,6 +11,6 @@
 | Author name spelling confirmed by owner | yes (2026-12-12): Fabián Núñez Pinzón |
 | ORCID iD | **PENDING (owner)** |
 | Systematic literature search for novelty | **PENDING** (paper claims no novelty) |
-| PDF text extractable / searchable | checked at build (see readiness report) |
+| PDF text extractable / searchable | yes (2026-12-13, `pdftotext -enc UTF-8`; see 07_publication_formats/README.md) |
 | Paper licence chosen | proposed CC BY 4.0, **PENDING OWNER REVIEW** |
 | Zenodo / preprint submission | **PENDING OWNER APPROVAL** |

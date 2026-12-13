@@ -1,0 +1,6 @@
+# Page layout for the Typst PDF builds (pandoc's Typst template expects margin as a map).
+papersize: a4
+fontsize: 10pt
+margin:
+  x: 2cm
+  y: 2cm
