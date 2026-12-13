@@ -1,0 +1,97 @@
+{
+  "code": {
+    "git_commit": "8e0daa975b3ac6fd2215c9870d983e1416a67be8",
+    "git_dirty": false,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E7",
+  "config": {
+    "chunk_rows": [
+      50000,
+      250000,
+      1000000,
+      5000000
+    ],
+    "description": "Peak memory of the chunked HDF5->Parquet converter versus chunk size, on a SYNTHETIC N-CMAPSS-shaped file.",
+    "id": "E7",
+    "repeats": 3,
+    "rows": 5000000,
+    "seed": 0
+  },
+  "duration_s": 350.1,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-13T00:19:52.065338+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E7",
+  "note": null,
+  "power": {
+    "at_finish": {
+      "battery_percent": 53,
+      "on_ac_power": false
+    },
+    "at_start": {
+      "battery_percent": 59,
+      "on_ac_power": false
+    }
+  },
+  "started_at": "2026-12-13T00:14:01.917901+00:00",
+  "status": "completed",
+  "system_load": {
+    "at_finish": {
+      "available_memory_gb": 6.5,
+      "cpu_percent_total": 1.6,
+      "top_other_processes": [
+        {
+          "cpu_percent": 2.6,
+          "name": "System"
+        },
+        {
+          "cpu_percent": 2.4,
+          "name": "Code.exe"
+        },
+        {
+          "cpu_percent": 1.6,
+          "name": "explorer.exe"
+        }
+      ]
+    },
+    "at_start": {
+      "available_memory_gb": 6.45,
+      "cpu_percent_total": 5.2,
+      "top_other_processes": [
+        {
+          "cpu_percent": 45.7,
+          "name": "svchost.exe"
+        },
+        {
+          "cpu_percent": 9.5,
+          "name": "System"
+        },
+        {
+          "cpu_percent": 4.8,
+          "name": "postgres.exe"
+        }
+      ]
+    }
+  },
+  "title": "Out-of-core HDF5 conversion on a synthetic file"
+}

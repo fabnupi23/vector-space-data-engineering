@@ -1,0 +1,88 @@
+{
+  "code": {
+    "git_commit": "8e0daa975b3ac6fd2215c9870d983e1416a67be8",
+    "git_dirty": false,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E8",
+  "config": {
+    "description": "Ingest the real N-CMAPSS files out of core. Blocked while the official download is unavailable.",
+    "id": "E8"
+  },
+  "duration_s": 2.9,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-13T00:19:59.675800+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E8",
+  "note": "UNAVAILABLE - official download returned HTTP 403 on 2026-12-11",
+  "power": {
+    "at_finish": {
+      "battery_percent": 53,
+      "on_ac_power": false
+    },
+    "at_start": {
+      "battery_percent": 53,
+      "on_ac_power": false
+    }
+  },
+  "started_at": "2026-12-13T00:19:56.800255+00:00",
+  "status": "not_executed",
+  "system_load": {
+    "at_finish": {
+      "available_memory_gb": 6.54,
+      "cpu_percent_total": 1.4,
+      "top_other_processes": [
+        {
+          "cpu_percent": 8.8,
+          "name": "System"
+        },
+        {
+          "cpu_percent": 2.5,
+          "name": "NVDisplay.Container.exe"
+        },
+        {
+          "cpu_percent": 2.4,
+          "name": "explorer.exe"
+        }
+      ]
+    },
+    "at_start": {
+      "available_memory_gb": 6.55,
+      "cpu_percent_total": 4.3,
+      "top_other_processes": [
+        {
+          "cpu_percent": 21.8,
+          "name": "chrome.exe"
+        },
+        {
+          "cpu_percent": 15.7,
+          "name": "System"
+        },
+        {
+          "cpu_percent": 2.4,
+          "name": "chrome.exe"
+        }
+      ]
+    }
+  },
+  "title": "N-CMAPSS ingestion on the real files"
+}

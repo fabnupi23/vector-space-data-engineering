@@ -1,0 +1,89 @@
+{
+  "code": {
+    "git_commit": "8e0daa975b3ac6fd2215c9870d983e1416a67be8",
+    "git_dirty": false,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E5",
+  "config": {
+    "description": "Run the full pipeline N times in fresh processes and compare artifact hashes and fingerprints.",
+    "id": "E5",
+    "repetitions": 3
+  },
+  "duration_s": 25.0,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-13T00:12:04.627559+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E5",
+  "note": null,
+  "power": {
+    "at_finish": {
+      "battery_percent": 62,
+      "on_ac_power": false
+    },
+    "at_start": {
+      "battery_percent": 62,
+      "on_ac_power": false
+    }
+  },
+  "started_at": "2026-12-13T00:11:39.608156+00:00",
+  "status": "completed",
+  "system_load": {
+    "at_finish": {
+      "available_memory_gb": 6.38,
+      "cpu_percent_total": 2.2,
+      "top_other_processes": [
+        {
+          "cpu_percent": 26.6,
+          "name": "WmiPrvSE.exe"
+        },
+        {
+          "cpu_percent": 16.1,
+          "name": "svchost.exe"
+        },
+        {
+          "cpu_percent": 8.4,
+          "name": "System"
+        }
+      ]
+    },
+    "at_start": {
+      "available_memory_gb": 6.62,
+      "cpu_percent_total": 6.4,
+      "top_other_processes": [
+        {
+          "cpu_percent": 35.9,
+          "name": "svchost.exe"
+        },
+        {
+          "cpu_percent": 23.8,
+          "name": "claude.exe"
+        },
+        {
+          "cpu_percent": 10.5,
+          "name": "System"
+        }
+      ]
+    }
+  },
+  "title": "Reproducibility of pipeline outputs"
+}

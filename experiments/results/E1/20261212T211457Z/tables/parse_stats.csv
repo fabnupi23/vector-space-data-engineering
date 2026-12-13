@@ -1,0 +1,9 @@
+file,lines,rows,trailing_whitespace_lines,blank_lines,issues
+train_FD001.txt,20631,20631,20631,0,0
+test_FD001.txt,13096,13096,13096,0,0
+train_FD002.txt,53759,53759,53759,0,0
+test_FD002.txt,33991,33991,33991,0,0
+train_FD003.txt,24720,24720,24720,0,0
+test_FD003.txt,16596,16596,16596,0,0
+train_FD004.txt,61249,61249,61249,0,0
+test_FD004.txt,41214,41214,41214,0,0

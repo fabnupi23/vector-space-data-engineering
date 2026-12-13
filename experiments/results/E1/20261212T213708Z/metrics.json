@@ -1,0 +1,40 @@
+{
+  "archive_sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f",
+  "documented_unit_count_mismatches": [
+    {
+      "documented": 248,
+      "observed": 249,
+      "split": "train",
+      "subset": "FD004"
+    },
+    {
+      "documented": 249,
+      "observed": 248,
+      "split": "test",
+      "subset": "FD004"
+    }
+  ],
+  "duplicate_keys": 0,
+  "lines_with_trailing_whitespace": 265256,
+  "null_values": 0,
+  "operating_conditions_total": 6,
+  "parse_issues": 0,
+  "reference_run": "20261212T213709Z-22591c99",
+  "rows_quarantined_real_data": 0,
+  "rows_total": 265256,
+  "rul_rows": 707,
+  "selected_sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s9",
+    "s11",
+    "s12",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ]
+}

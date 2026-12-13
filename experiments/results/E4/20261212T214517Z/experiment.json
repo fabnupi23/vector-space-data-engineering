@@ -1,0 +1,70 @@
+{
+  "code": {
+    "git_commit": "f540a5de499c2f8a893a740aabc41ebd86bcf8a6",
+    "git_dirty": false,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E4",
+  "config": {
+    "description": "Size, write time and query time of the silver table per storage format.",
+    "formats": [
+      "csv",
+      "parquet_snappy",
+      "parquet_zstd",
+      "duckdb",
+      "postgres"
+    ],
+    "id": "E4",
+    "queries": [
+      "q1_aggregate",
+      "q2_unit_lookup",
+      "q3_filter_single_column"
+    ],
+    "repeats": 5,
+    "scale_factors": [
+      1,
+      4,
+      16
+    ],
+    "seed": 0,
+    "warmup": 1
+  },
+  "duration_s": 695.8,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-12T21:56:53.530197+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E4",
+  "note": null,
+  "power": {
+    "at_finish": {
+      "battery_percent": 90,
+      "on_ac_power": true
+    },
+    "at_start": {
+      "battery_percent": 74,
+      "on_ac_power": true
+    }
+  },
+  "started_at": "2026-12-12T21:45:17.704681+00:00",
+  "status": "completed",
+  "title": "Storage formats: size, write and query time"
+}

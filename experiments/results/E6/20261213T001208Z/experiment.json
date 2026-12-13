@@ -1,0 +1,90 @@
+{
+  "code": {
+    "git_commit": "8e0daa975b3ac6fd2215c9870d983e1416a67be8",
+    "git_dirty": false,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E6",
+  "config": {
+    "description": "Full pipeline wall time and memory with lineage tracking on vs off.",
+    "id": "E6",
+    "repeats": 7,
+    "warmup": 1
+  },
+  "duration_s": 108.8,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-13T00:13:57.642103+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E6",
+  "note": null,
+  "power": {
+    "at_finish": {
+      "battery_percent": 59,
+      "on_ac_power": false
+    },
+    "at_start": {
+      "battery_percent": 62,
+      "on_ac_power": false
+    }
+  },
+  "started_at": "2026-12-13T00:12:08.853879+00:00",
+  "status": "completed",
+  "system_load": {
+    "at_finish": {
+      "available_memory_gb": 6.45,
+      "cpu_percent_total": 7.4,
+      "top_other_processes": [
+        {
+          "cpu_percent": 29.0,
+          "name": "WmiPrvSE.exe"
+        },
+        {
+          "cpu_percent": 28.7,
+          "name": "svchost.exe"
+        },
+        {
+          "cpu_percent": 12.6,
+          "name": "System"
+        }
+      ]
+    },
+    "at_start": {
+      "available_memory_gb": 6.43,
+      "cpu_percent_total": 2.3,
+      "top_other_processes": [
+        {
+          "cpu_percent": 10.0,
+          "name": "System"
+        },
+        {
+          "cpu_percent": 4.9,
+          "name": "svchost.exe"
+        },
+        {
+          "cpu_percent": 3.3,
+          "name": "postgres.exe"
+        }
+      ]
+    }
+  },
+  "title": "Overhead of lineage tracking"
+}

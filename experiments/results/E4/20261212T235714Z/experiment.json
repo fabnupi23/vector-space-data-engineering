@@ -1,0 +1,108 @@
+{
+  "code": {
+    "git_commit": "8e0daa975b3ac6fd2215c9870d983e1416a67be8",
+    "git_dirty": false,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E4",
+  "config": {
+    "description": "Size, write time and query time of the silver table per storage format.",
+    "formats": [
+      "csv",
+      "parquet_snappy",
+      "parquet_zstd",
+      "duckdb",
+      "postgres"
+    ],
+    "id": "E4",
+    "queries": [
+      "q1_aggregate",
+      "q2_unit_lookup",
+      "q3_filter_single_column"
+    ],
+    "repeats": 5,
+    "scale_factors": [
+      1,
+      4,
+      16
+    ],
+    "seed": 0,
+    "warmup": 1
+  },
+  "duration_s": 860.7,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-13T00:11:34.901496+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E4",
+  "note": null,
+  "power": {
+    "at_finish": {
+      "battery_percent": 62,
+      "on_ac_power": false
+    },
+    "at_start": {
+      "battery_percent": 80,
+      "on_ac_power": false
+    }
+  },
+  "started_at": "2026-12-12T23:57:14.164042+00:00",
+  "status": "completed",
+  "system_load": {
+    "at_finish": {
+      "available_memory_gb": 6.5,
+      "cpu_percent_total": 5.7,
+      "top_other_processes": [
+        {
+          "cpu_percent": 27.6,
+          "name": "svchost.exe"
+        },
+        {
+          "cpu_percent": 23.8,
+          "name": "WmiPrvSE.exe"
+        },
+        {
+          "cpu_percent": 6.7,
+          "name": "System"
+        }
+      ]
+    },
+    "at_start": {
+      "available_memory_gb": 5.84,
+      "cpu_percent_total": 2.3,
+      "top_other_processes": [
+        {
+          "cpu_percent": 6.8,
+          "name": "svchost.exe"
+        },
+        {
+          "cpu_percent": 6.2,
+          "name": "System"
+        },
+        {
+          "cpu_percent": 4.5,
+          "name": "MsMpEng.exe"
+        }
+      ]
+    }
+  },
+  "title": "Storage formats: size, write and query time"
+}

@@ -1,0 +1,109 @@
+{
+  "code": {
+    "git_commit": "8e0daa975b3ac6fd2215c9870d983e1416a67be8",
+    "git_dirty": false,
+    "package_version": "0.1.0"
+  },
+  "command": "vsde experiment E2",
+  "config": {
+    "description": "Inject each fault type at each rate with each seed into the real bronze table; score detectors.",
+    "faults": [
+      "null_value",
+      "duplicate_row",
+      "cycle_swap",
+      "out_of_range",
+      "unit_change",
+      "stuck_sensor",
+      "offset_drift"
+    ],
+    "id": "E2",
+    "rates": [
+      0.001,
+      0.01,
+      0.05
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "duration_s": 133.2,
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "duckdb": "2.0.1",
+      "h5py": "3.16.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "polars": "2.2.0",
+      "pyarrow": "26.0.1",
+      "pydantic": "2.14.4"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0"
+  },
+  "finished_at": "2026-12-12T23:43:43.430544+00:00",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "os": "Windows-11-10.0.26300-SP0",
+    "physical_cpus": 16,
+    "ram_gb": 15.7
+  },
+  "id": "E2",
+  "note": null,
+  "power": {
+    "at_finish": {
+      "battery_percent": 96,
+      "on_ac_power": true
+    },
+    "at_start": {
+      "battery_percent": 96,
+      "on_ac_power": true
+    }
+  },
+  "started_at": "2026-12-12T23:41:30.227121+00:00",
+  "status": "completed",
+  "system_load": {
+    "at_finish": {
+      "available_memory_gb": 4.84,
+      "cpu_percent_total": 4.5,
+      "top_other_processes": [
+        {
+          "cpu_percent": 15.8,
+          "name": "System"
+        },
+        {
+          "cpu_percent": 13.7,
+          "name": "claude.exe"
+        },
+        {
+          "cpu_percent": 11.7,
+          "name": "claude.exe"
+        }
+      ]
+    },
+    "at_start": {
+      "available_memory_gb": 5.94,
+      "cpu_percent_total": 5.4,
+      "top_other_processes": [
+        {
+          "cpu_percent": 22.4,
+          "name": "System"
+        },
+        {
+          "cpu_percent": 15.3,
+          "name": "chrome.exe"
+        },
+        {
+          "cpu_percent": 11.2,
+          "name": "dwm.exe"
+        }
+      ]
+    }
+  },
+  "title": "Fault-injection detection"
+}

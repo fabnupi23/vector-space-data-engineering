@@ -1,0 +1,8 @@
+rule_id,kind,severity,failed_rows,samples
+not_null,not_null,error,0,[]
+unique_key,unique,error,0,[]
+cycle_sequence,sequence,error,0,[]
+value_range,range,error,0,[]
+flatline,flatline,warn,0,[]
+documented_unit_counts,documentation_conformance,warn,2,"[{""documented"": 248, ""observed"": 249, ""split"": ""train"", ""subset"": ""FD004""}, {""documented"": 249, ""observed"": 248, ""split"": ""test"", ""subset"": ""FD004""}]"
+rul_coverage,referential_integrity,error,0,[]
