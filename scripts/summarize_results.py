@@ -56,8 +56,13 @@ def md_table(header: list[str], rows: list[list[Any]]) -> str:
     return "\n".join(out)
 
 
+# Experiments whose reported numbers are times or memory; the others measure counts or identity.
+TIMING_EXPERIMENTS = {"E3", "E4", "E6", "E7"}
+
+
 def src(d: Path) -> str:
     exp = json.loads((d / "experiment.json").read_text(encoding="utf-8"))
+    timed = d.parent.name in TIMING_EXPERIMENTS
     power = exp.get("power")
     if power is None:
         state = "power state not recorded"
@@ -68,13 +73,20 @@ def src(d: Path) -> str:
         elif all(e["on_ac_power"] for e in ends):
             state = "on AC power"
         else:
-            state = "**ON BATTERY (timings not comparable)**"
+            state = (
+                "**ON BATTERY (timings not comparable)**"
+                if timed
+                else "on battery; this experiment does not measure time"
+            )
     load = exp.get("system_load")
     if load:
         mem = min(x["available_memory_gb"] for x in (load["at_start"], load["at_finish"]))
         tops = [p for x in (load["at_start"], load["at_finish"]) for p in x["top_other_processes"]]
         busiest = max(tops, key=lambda p: p["cpu_percent"], default=None)
-        other = f"{busiest['name']} {busiest['cpu_percent']:.0f}% CPU" if busiest else "none"
+        # psutil reports per-process CPU relative to ONE logical core (100% = one core busy).
+        other = (
+            f"{busiest['name']} at {busiest['cpu_percent']:.0f}% of one core" if busiest else "none"
+        )
         state += f"; min. available RAM {mem:.1f} GB; busiest other process: {other}"
     return f"*Source: `{d.relative_to(ROOT).as_posix()}` ({state})*"
 
@@ -163,6 +175,11 @@ def e3() -> str:
     )
 
 
+def _short(query: str) -> str:
+    """Column label for a query id such as ``q2_unit_lookup`` (keeps wide tables readable)."""
+    return query.split("_", 1)[0].upper()
+
+
 def e4() -> str:
     r = load("E4")
     if r is None:
@@ -192,7 +209,12 @@ def e4() -> str:
         note = f"\n\nSkipped formats: {', '.join(m['formats_skipped'])}."
     return (
         "### E4 - storage formats (medians; size in MiB, times in s)\n\n"
-        + md_table(["scale", "format", "size MiB", "write s", *[f"{x} s" for x in queries]], rows)
+        + md_table(
+            ["scale", "format", "size MiB", "write s", *[f"{_short(x)} s" for x in queries]], rows
+        )
+        + "\n\n"
+        + "; ".join(f"{_short(x)} = `{x}`" for x in queries)
+        + "."
         + note
         + "\n\n"
         + src(d)
